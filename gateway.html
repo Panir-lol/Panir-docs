@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گیت‌وی و رویدادها — داکیومنت ربات پنیر</title>
+<meta name="description" content="اتصال WebSocket، Identify، Heartbeat، Resume و رویدادهای Gateway در پنیر">
+<link rel="icon" type="image/png" href="assets/img/favicon-32.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="gateway">
+
+<header class="site-header">
+  <button class="header-btn icon-only menu-toggle" id="menu-toggle" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a href="index.html" class="brand" aria-label="Panir Docs">
+    <img src="assets/img/logo.webp" class="brand-logo" alt="لوگوی پنیر">
+    <span class="brand-name">Panir</span>
+    <span class="brand-tag">داکیومنت ربات</span>
+  </a>
+  <div class="header-actions">
+    <a class="header-btn" href="https://panir.lol" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg><span>panir.lol</span></a>
+    <button class="header-btn icon-only" id="theme-toggle" aria-label="تغییر تم"></button>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="search-box" id="sidebar-search" role="button" tabindex="0" title="جستجو (Ctrl+K)">
+      <input type="text" placeholder="جستجو در داکیومنت..." readonly>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <nav aria-label="ناوبری اصلی">
+<div class="nav-group"><div class="nav-group-title">شروع</div>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg><span>خانه</span></a>
+<a class="nav-link" href="start.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3.3 2-4c1.6-.9 4 0 4 0"/><path d="M12 15v5s3.3-.6 4-2c.9-1.6 0-4 0-4"/></svg><span>شروع به کار</span></a>
+<a class="nav-link" href="create-bot.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 17h5"/></svg><span>ساخت ربات</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">مرجع API</div>
+<a class="nav-link" href="auth.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7"/><path d="m16 5 3 3"/><path d="m13.5 7.5 3 3"/></svg><span>احراز هویت و توکن</span></a>
+<a class="nav-link" href="messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.8-.8L3 20l1-5.3a8 8 0 0 1-.9-3.2A8.4 8.4 0 0 1 11.5 3a8.4 8.4 0 0 1 9.5 8.5Z"/><path d="M8 10.5h8M8 13.5h5"/></svg><span>پیام‌ها و امبدها</span></a>
+<a class="nav-link active" href="gateway.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5z"/></svg><span>گیت‌وی و رویدادها</span></a>
+<a class="nav-link" href="rate-limits.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-4"/><path d="M19 16.5 21 18l-1.5 2.5"/></svg><span>محدودیت نرخ</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">مثال‌ها</div>
+<a class="nav-link" href="examples.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/></svg><span>مثال عملی</span></a>
+</div>
+    </nav>
+    <div class="sidebar-foot">
+      این داکیومنت برای توسعه‌ی ربات روی
+      <a href="https://panir.lol" target="_blank" rel="noopener">Panir.lol</a>
+      نوشته شده است.
+    </div>
+  </aside>
+
+  <main class="content doc">
+
+
+<div class="doc-header">
+  <span class="doc-breadcrumb">مرجع API</span>
+  <h1 class="doc-title">گیت‌وی و رویدادها</h1>
+  <p class="doc-lead">اتصال WebSocket، Identify، Heartbeat، Resume، شاردینگ و رویدادهایی که یک ربات واقعاً به آن‌ها نیاز دارد.</p>
+</div>
+
+<h2 id="gw-overview"><span class="h-hash">#</span>گیت‌وی چیست؟</h2>
+<p>گیت‌وی یک WebSocket است که تغییرات اکانت و سرورها را به تو تحویل می‌دهد و تعداد کمی فرمان هم می‌پذیرد. <strong>همه‌چیز جز رویدادها، درخواست HTTP است.</strong> آدرس اتصال روی پنیر این است:</p>
+<div class="code-block"><pre data-lang="txt"><code>wss://panir.lol/gateway</code></pre></div>
+<p>این پارامترها را به query اتصال اضافه می‌کنی:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>پارامتر</th><th>مقدار</th><th>توضیح</th></tr></thead>
+  <tbody>
+    <tr><td><code>v</code></td><td class="td-ltr">1</td><td>نسخه‌ی پروتکل گیت‌وی</td></tr>
+    <tr><td><code>encoding</code></td><td class="td-ltr">json</td><td>قالب پیام‌ها — همیشه json</td></tr>
+    <tr><td><code>compress</code></td><td class="td-ltr">zstd-stream</td><td>فشرده‌سازی (اختیاری)؛ هر مقدار دیگر یعنی خاموش</td></tr>
+    <tr><td><code>stream</code></td><td class="td-ltr">1</td><td>برای فعال‌شدن فشرده‌سازی جریانی لازم است</td></tr>
+  </tbody>
+</table></div>
+<div class="code-block"><pre data-lang="txt"><code>wss://panir.lol/gateway/?v=1&amp;encoding=json</code></pre></div>
+
+<h2 id="connection-flow"><span class="h-hash">#</span>چرخه‌ی اتصال</h2>
+<div class="steps">
+  <div class="step"><h4>اتصال را باز کن</h4><p>آدرس Gateway پنیر را با پارامترهای بالا باز کن.</p></div>
+  <div class="step"><h4>سلام (op 10) را بگیر</h4><p>سرور پیام <strong>Hello</strong> می‌فرستد که <code>heartbeat_interval</code> را مشخص می‌کند (معمولاً حدود ۴۱٬۲۵۰ میلی‌ثانیه).</p></div>
+  <div class="step"><h4>قلب‌زنی را شروع کن</h4><p>هر <code>heartbeat_interval</code> میلی‌ثانیه یک Heartbeat (op 1) بفرست.</p></div>
+  <div class="step"><h4>خودت را معرفی کن</h4><p>پیام <strong>Identify</strong> (op 2) با توکن بات را بفرست.</p></div>
+  <div class="step"><h4>READY را بگیر</h4><p>اولین Dispatch، رویداد <strong>READY</strong> است؛ <code>session_id</code> آن را برای Resume نگه دار.</p></div>
+</div>
+
+<h2 id="heartbeat"><span class="h-hash">#</span>Hello و Heartbeat</h2>
+<p>اولین پیامی که سرور می‌فرستد:</p>
+<div class="code-block"><pre data-lang="json"><code>{
+  "op": 10,
+  "d": { "heartbeat_interval": 41250 }
+}</code></pre></div>
+<p>قلب‌زنی همیشه شماره‌ی آخرین Dispatch پردازش‌شده را می‌برد؛ قبل از اولین Dispatch مقدار <code>null</code>:</p>
+<div class="code-block"><pre data-lang="json"><code>{ "op": 1, "d": 42 }   // آخرین s که پردازش کردی
+{ "op": 1, "d": null } // هنوز Dispatchی نرسیده</code></pre></div>
+<ul>
+  <li>سرور با <strong>op 11 Heartbeat ACK</strong> جواب می‌دهد.</li>
+  <li>اگر <strong>۹۰٪</strong> فاصله‌ی قلب‌زنی بگذرد و ACK نیامده باشد، سرور خودش op 1 با <code>d: null</code> می‌فرستد؛ تو فوراً قلب‌زنی جواب بده.</li>
+  <li>اگر ACKها نایند، اتصال را ببند و Resume کن — نکول قلب‌زنی یعنی اتصال مرده است.</li>
+</ul>
+
+<h2 id="identify"><span class="h-hash">#</span>Identify</h2>
+<div class="code-block"><pre data-lang="json"><code>{
+  "op": 2,
+  "d": {
+    "token": "YOUR_BOT_TOKEN",
+    "properties": {
+      "os": "Linux",
+      "browser": "Panir Client",
+      "device": "desktop"
+    }
+  }
+}</code></pre></div>
+<p>فقط <code>token</code> و <code>properties</code> اجباری‌اند و توکن را <strong>بدون پیشوند Bot</strong> می‌فرستی. اگر اتصال را شارد می‌کنی، فیلد اختیاری <code>shard</code> را هم اضافه می‌کنی (بخش شاردینگ).</p>
+
+<h2 id="ready"><span class="h-hash">#</span>رویداد READY</h2>
+<p>بعد از Identify موفق، سرور رویداد READY می‌فرستد که فیلدهای مهمش برای ربات این‌هاست:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>فیلد</th><th>توضیح</th></tr></thead>
+  <tbody>
+    <tr><td><code>session_id</code></td><td>برای Resume نگه‌اش دار</td></tr>
+    <tr><td><code>user</code></td><td>اکانت بات (شناسه‌اش = شناسه‌ی اپلیکیشن)</td></tr>
+    <tr><td><code>guilds</code></td><td>سرورهای ربات — روی سشن بات ابتدا همه به‌شکل <code>{"id": "...", "unavailable": true}</code> می‌آیند و بلافاصله برای هرکدام یک <strong>GUILD_CREATE</strong> می‌رسد</td></tr>
+    <tr><td><code>private_channels</code></td><td>کانال‌های DM و گروهی</td></tr>
+    <tr><td><code>users</code></td><td>برای سشن بات خالی است؛ اعضا را با Request Guild Members یا لیست اعضای GUILD_CREATE می‌گیری</td></tr>
+  </tbody>
+</table></div>
+<p>هر Dispatch پس از READY یک شماره‌ی ترتیب <code>s</code> دارد که هر بار یکی اضافه می‌شود؛ این عدد را برای قلب‌زنی و Resume ذخیره می‌کنی.</p>
+
+<h2 id="resume"><span class="h-hash">#</span>Resume و بازیابی سشن</h2>
+<p>اگر اتصال قطع شد (نه اینکه خودت با کد 1000/1001 بسته باشی)، تا <strong>۶۰٬۰۰۰ میلی‌ثانیه</strong> فرصت داری با Resume ادامه بدهی و Dispatchهای از‌دست‌رفته دوباره پخش شوند:</p>
+<div class="code-block"><pre data-lang="json"><code>{
+  "op": 6,
+  "d": {
+    "token": "YOUR_BOT_TOKEN",
+    "session_id": "6f1d0b7c9a2e4f83b5c1d9e7a4f20b13",
+    "seq": 42
+  }
+}</code></pre></div>
+<p>سناریوهای مهم:</p>
+<ul>
+  <li><strong>op 7 Reconnect</strong> از سرور → سوکت جدید باز کن و Resume بزن؛ سوکت قدیمی با کد 4000 بسته می‌شود.</li>
+  <li><strong>op 9 Invalid Session</strong> با <code>d: false</code> → سشن قابل بازیابی نیست؛ روی همان سوکت دوباره Identify بزن (پنیر هرگز <code>d: true</code> نمی‌فرستد).</li>
+  <li>بعد از Resume کامل، رویداد <strong>RESUMED</strong> می‌رسد و Dispatchهای تکراری با <code>s</code> اصلی‌شان می‌آیند.</li>
+</ul>
+
+<h2 id="opcodes"><span class="h-hash">#</span>آپ‌کدها و کدهای بسته‌شدن</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>op</th><th>نام</th><th>فرستنده</th><th>معنی</th></tr></thead>
+  <tbody>
+    <tr><td class="td-ltr">0</td><td>Dispatch</td><td>سرور</td><td>رویداد — نام در <code>t</code> و داده در <code>d</code></td></tr>
+    <tr><td class="td-ltr">1</td><td>Heartbeat</td><td>کلاینت</td><td>قلب‌زنی با آخرین <code>s</code></td></tr>
+    <tr><td class="td-ltr">2</td><td>Identify</td><td>کلاینت</td><td>معرفی با توکن</td></tr>
+    <tr><td class="td-ltr">6</td><td>Resume</td><td>کلاینت</td><td>ادامه‌ی سشن قطع‌شده</td></tr>
+    <tr><td class="td-ltr">7</td><td>Reconnect</td><td>سرور</td><td>سوکت جدید باز کن و Resume کن</td></tr>
+    <tr><td class="td-ltr">8</td><td>Request Guild Members</td><td>کلاینت</td><td>گرفتن اعضای گیلد — حداکثر یک‌بار در ۳۰ ثانیه برای لیست کامل</td></tr>
+    <tr><td class="td-ltr">9</td><td>Invalid Session</td><td>سرور</td><td>سشن نامعتبر؛ دوباره Identify کن</td></tr>
+    <tr><td class="td-ltr">10</td><td>Hello</td><td>سرور</td><td>فاصله‌ی قلب‌زنی را می‌دهد</td></tr>
+    <tr><td class="td-ltr">11</td><td>Heartbeat ACK</td><td>سرور</td><td>تأیید قلب‌زنی</td></tr>
+  </tbody>
+</table></div>
+<p>کدهای بسته‌شدنی که باید بشناسی:</p>
+<ul>
+  <li><code>4000</code> — بسته‌شدن عادی برای انتقال سشن (بعد از op 7؛ Resume کن)</li>
+  <li><code>4002</code> — پیام بزرگ‌تر از ۱۶٬۳۸۴ بایت یا نبودن <code>token</code> در Identify</li>
+  <li><code>4004</code> — توکن نامعتبر یا باطل‌شده (Identify نکن؛ توکن را عوض کن)</li>
+  <li><code>4008</code> — عبور از سقف Identify (پاسخ به <code>retry_after</code> رویداد RATE_LIMITED توجه کن)</li>
+</ul>
+
+<h2 id="sharding"><span class="h-hash">#</span>شاردینگ</h2>
+<p>هر شارد می‌تواند حداکثر <strong>۲٬۵۰۰ سرور</strong> داشته باشد و تعداد شاردها بین ۱ تا ۱۶٬۳۸۴ است. در Identify فیلد <code>shard</code> را به شکل <code>[shard_id, shard_count]</code> می‌فرستی و هر سرور با این فرمول به شاردش می‌رود:</p>
+<div class="code-block"><pre data-lang="txt"><code>shard = (guild_id &gt;&gt; 22) % shard_count</code></pre></div>
+<p>سقف اتصال هم مهم است: بیش از <strong>۳۰۰ Identify/Resume از یک IP در ۶۰ ثانیه</strong> باعث محدودیت می‌شود (برخلاف سشن کاربران که سقف ۱۰۰ تایی دارد، برای بات سقف تعداد سشن وجود ندارد).</p>
+
+<h2 id="events"><span class="h-hash">#</span>رویدادهای مهم برای ربات</h2>
+<p>هر Dispatch این قالب را دارد:</p>
+<div class="code-block"><pre data-lang="json"><code>{
+  "op": 0,
+  "t": "MESSAGE_CREATE",
+  "s": 17,
+  "d": { "...": "payload رویداد" }
+}</code></pre></div>
+<p>پرکاربردترین رویدادها برای ربات‌ها:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>رویداد</th><th>چه زمانی؟</th></tr></thead>
+  <tbody>
+    <tr><td class="td-ltr">READY</td><td>پس از Identify موفق — شروع کار</td></tr>
+    <tr><td class="td-ltr">RESUMED</td><td>پس از Resume موفق</td></tr>
+    <tr><td class="td-ltr">GUILD_CREATE</td><td>ربات به سروری اضافه شد یا سرور در دسترس شد</td></tr>
+    <tr><td class="td-ltr">GUILD_DELETE</td><td>ربات از سروری خارج شد یا سرور در دسترس نیست</td></tr>
+    <tr><td class="td-ltr">GUILD_MEMBER_ADD</td><td>عضو جدید به سرور آمد</td></tr>
+    <tr><td class="td-ltr">MESSAGE_CREATE</td><td>پیام جدید — قلب ربات‌های فرمان‌محور</td></tr>
+    <tr><td class="td-ltr">MESSAGE_UPDATE</td><td>پیامی ویرایش شد</td></tr>
+    <tr><td class="td-ltr">MESSAGE_DELETE</td><td>پیامی حذف شد</td></tr>
+    <tr><td class="td-ltr">MESSAGE_REACTION_ADD</td><td>کسی به پیام واکنش داد</td></tr>
+    <tr><td class="td-ltr">TYPING_START</td><td>کاربری شروع به تایپ کرد</td></tr>
+    <tr><td class="td-ltr">RATE_LIMITED</td><td>گیت‌وی فرمانی را به‌خاطر محدودیت رد کرد (op 8 یا 2)</td></tr>
+  </tbody>
+</table></div>
+<div class="callout callout-note">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+  <div class="callout-body">
+    <div class="callout-title">فهرست کامل رویدادها</div>
+    <p>بیش از ۷۰ رویداد در گیت‌وی تعریف شده؛ راحت‌ترین راه دیدن payload واقعی هر کدام، لاگ‌کردن رویدادها با همین ربات Echo در <a href="examples.html">صفحه‌ی مثال عملی</a> است.</p>
+  </div>
+</div>
+
+<h2 id="intents"><span class="h-hash">#</span>اینتنت‌ها و کم‌کردن ترافیک</h2>
+<p>پنیر برخلاف دیسکورد <strong>Gateway Intents ندارد</strong>؛ فیلد <code>intents</code> در Identify نادیده گرفته می‌شود. برای کم‌کردن ترافیک Dispatch، سه ابزار رسمی داری:</p>
+<ul>
+  <li><strong>Lazy Request</strong> — فقط لیست اعضایی را subscription کن که واقعاً لازم داری.</li>
+  <li><strong>ignored_events</strong> در Identify — رویدادهایی را که نمی‌خواهی از سشن حذف کن.</li>
+  <li><strong>CHANNEL_THREADS</strong> — فلگ سشن برای دریافت کامل رویدادهای ترد.</li>
+</ul>
+
+<div class="page-nav-next"><a href="messages.html"><span class="dir">صفحه‌ی قبل</span><span class="name">پیام‌ها و امبدها</span></a>
+<a class="next" href="rate-limits.html"><span class="dir">صفحه‌ی بعد</span><span class="name">محدودیت نرخ</span></a></div>
+
+    <footer class="site-footer">
+      <div class="foot-brand">
+        <img src="assets/img/logo.webp" class="logo" alt="پنیر">
+        <span class="brand-name">Panir</span>
+        <span>| داکیومنت توسعه ربات</span>
+      </div>
+      <div>
+        <a href="https://panir.lol" target="_blank" rel="noopener">panir.lol</a>
+        · راهنمای توسعه‌دهندگان ربات
+      </div>
+    </footer>
+
+</main>
+</div>
+
+<div class="search-overlay" id="search-overlay" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-label="جستجو">
+    <input type="text" placeholder="عنوان بخش را جستجو کنید و Enter بزنید...">
+    <div class="search-results"></div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

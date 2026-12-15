@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>احراز هویت و توکن — داکیومنت ربات پنیر</title>
+<meta name="description" content="طرح‌های Authorization، امنیت توکن بات و خطاهای 401/403 در API پنیر">
+<link rel="icon" type="image/png" href="assets/img/favicon-32.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="auth">
+
+<header class="site-header">
+  <button class="header-btn icon-only menu-toggle" id="menu-toggle" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a href="index.html" class="brand" aria-label="Panir Docs">
+    <img src="assets/img/logo.webp" class="brand-logo" alt="لوگوی پنیر">
+    <span class="brand-name">Panir</span>
+    <span class="brand-tag">داکیومنت ربات</span>
+  </a>
+  <div class="header-actions">
+    <a class="header-btn" href="https://panir.lol" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg><span>panir.lol</span></a>
+    <button class="header-btn icon-only" id="theme-toggle" aria-label="تغییر تم"></button>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="search-box" id="sidebar-search" role="button" tabindex="0" title="جستجو (Ctrl+K)">
+      <input type="text" placeholder="جستجو در داکیومنت..." readonly>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <nav aria-label="ناوبری اصلی">
+<div class="nav-group"><div class="nav-group-title">شروع</div>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg><span>خانه</span></a>
+<a class="nav-link" href="start.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3.3 2-4c1.6-.9 4 0 4 0"/><path d="M12 15v5s3.3-.6 4-2c.9-1.6 0-4 0-4"/></svg><span>شروع به کار</span></a>
+<a class="nav-link" href="create-bot.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 17h5"/></svg><span>ساخت ربات</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">مرجع API</div>
+<a class="nav-link active" href="auth.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7"/><path d="m16 5 3 3"/><path d="m13.5 7.5 3 3"/></svg><span>احراز هویت و توکن</span></a>
+<a class="nav-link" href="messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.8-.8L3 20l1-5.3a8 8 0 0 1-.9-3.2A8.4 8.4 0 0 1 11.5 3a8.4 8.4 0 0 1 9.5 8.5Z"/><path d="M8 10.5h8M8 13.5h5"/></svg><span>پیام‌ها و امبدها</span></a>
+<a class="nav-link" href="gateway.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5z"/></svg><span>گیت‌وی و رویدادها</span></a>
+<a class="nav-link" href="rate-limits.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-4"/><path d="M19 16.5 21 18l-1.5 2.5"/></svg><span>محدودیت نرخ</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">مثال‌ها</div>
+<a class="nav-link" href="examples.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/></svg><span>مثال عملی</span></a>
+</div>
+    </nav>
+    <div class="sidebar-foot">
+      این داکیومنت برای توسعه‌ی ربات روی
+      <a href="https://panir.lol" target="_blank" rel="noopener">Panir.lol</a>
+      نوشته شده است.
+    </div>
+  </aside>
+
+  <main class="content doc">
+
+
+<div class="doc-header">
+  <span class="doc-breadcrumb">مرجع API</span>
+  <h1 class="doc-title">احراز هویت و توکن</h1>
+  <p class="doc-lead">چطور درخواست‌ها را امضا کنی، طرح‌های مختلف Authorization کدام‌ها هستند و با خطاهای 401 و 403 چکار کنی.</p>
+</div>
+
+<h2 id="schemes"><span class="h-hash">#</span>طرح‌های Authorization</h2>
+<p>هر درخواست فقط <strong>یک</strong> اعتبارنامه در هدر <code>Authorization</code> می‌پذیرد. پیشوند این طرح‌ها <strong>به بزرگی و کوچکی حروف حساس</strong> هستند:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>مقدار هدر</th><th>نام</th><th>توضیح</th></tr></thead>
+  <tbody>
+    <tr><td class="td-ltr"><code>Bot &lt;token&gt;</code></td><td>توکن بات</td><td>احراز هویت اکانت باتِ اپلیکیشن — چیزی که ربات‌ها استفاده می‌کنند</td></tr>
+    <tr><td class="td-ltr"><code>Bearer &lt;token&gt;</code></td><td>توکن دسترسی OAuth2</td><td>دسترسی‌ای که یک کاربر به اپلیکیشن داده و محدود به اسکوپ‌هاست</td></tr>
+    <tr><td class="td-ltr"><code>&lt;token&gt;</code></td><td>سشن کاربر</td><td>سشن یک کاربر لاگین‌شده (با <code>Bearer</code> هم پذیرفته می‌شود)</td></tr>
+    <tr><td class="td-ltr"><code>Admin &lt;token&gt;</code></td><td>کلید Admin API</td><td>فقط زیر مسیر <code>/v1/admin</code> پذیرفته می‌شود</td></tr>
+  </tbody>
+</table></div>
+
+<p>برای ربات، همیشه همین یک خط:</p>
+<div class="code-block"><pre data-lang="bash"><code>Authorization: Bot &lt;application_id&gt;.&lt;secret&gt;</code></pre></div>
+
+<h2 id="token-safety"><span class="h-hash">#</span>نگهداری امن توکن</h2>
+<p>توکن بات فقط یک‌بار در پاسخِ ساخت اپلیکیشن (یا بازنشانی توکن) برگردانده می‌شود؛ پس اولین کاری که بعد از دیدنش می‌کنی، ذخیره‌ی امن است:</p>
+<ul>
+  <li>توکن را در <strong>متغیر محیطی</strong> نگه دار، نه داخل کد.</li>
+  <li>فایل‌های <code>.env</code> را به <code>.gitignore</code> اضافه کن.</li>
+  <li>اگر توکن جایی لو رفت، بلافاصله از تنظیمات اپلیکیشن یا با مسیر reset-token آن را عوض کن — توکن قبلی بلافاصله می‌میرد و سشن‌های گیت‌وی هم قطع می‌شوند.</li>
+</ul>
+<div class="code-block"><pre data-lang="js"><code>// Node.js — توکن از محیط می‌آید، نه از کد
+const token = process.env.PANIR_BOT_TOKEN;
+if (!token) throw new Error("PANIR_BOT_TOKEN تنظیم نشده است");
+
+const res = await fetch("https://panir.lol/api/v1/users/@me", {
+  headers: { Authorization: `Bot ${token}` }
+});
+console.log(await res.json()); // اطلاعات اکانت بات</code></pre></div>
+
+<h2 id="bot-limits"><span class="h-hash">#</span>کارهایی که بات نمی‌تواند بکند</h2>
+<p>اکانت بات یک نوع اکانت ویژه است و برخی مسیرهای «فقط کاربر» آن را رد می‌کنند:</p>
+<ul>
+  <li>هر عملیاتی که مخصوص اکانت‌های کاربری است، برای بات خطای <code>403 ACCESS_DENIED</code> می‌دهد.</li>
+  <li>مسیرهای لاگین، بازیابی رمز و ثبت‌نام برای بات خطای <code>403 BOT_USER_AUTH_ENDPOINT_ACCESS_DENIED</code> می‌دهند.</li>
+  <li>در برابر، برخی مسیرها مثل ترد‌ها و فروم‌ها <strong>به توکن بات نیاز دارند</strong>؛ سشن کاربری بدون قابلیت <code>channel_threads</code> آن‌ها را نمی‌بیند.</li>
+</ul>
+<p>یک نکته‌ی مفید: درخواستِ دارای اعتبارنامه، به‌جای محدودیت IP از محدودیت مخصوص خود همان اکانت استفاده می‌کند و در برخی موارد می‌تواند CAPTCHA را دور بزند.</p>
+
+<h2 id="auth-errors"><span class="h-hash">#</span>خطاهای رایج 401 و 403</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>وضعیت</th><th>کد</th><th>معنی و راه‌حل</th></tr></thead>
+  <tbody>
+    <tr><td class="td-ltr">401</td><td><code>UNAUTHORIZED</code></td><td>هدر غایب، بدفرمت، ناشناخته، منقضی یا باطل شده — پاسخ نمی‌گوید کدام؛ توکن و فرمت هدر را چک کن</td></tr>
+    <tr><td class="td-ltr">403</td><td><code>ACCESS_DENIED</code></td><td>هویت معتبر است ولی این عملیات برایش مجاز نیست (مثلاً بات روی مسیر کاربری)</td></tr>
+    <tr><td class="td-ltr">403</td><td><code>BOT_USER_AUTH_ENDPOINT_ACCESS_DENIED</code></td><td>بات از مسیرهای لاگین/ثبت‌نام استفاده کرده</td></tr>
+    <tr><td class="td-ltr">403</td><td><code>MISSING_OAUTH_SCOPE</code></td><td>توکن OAuth2 اسکوپ لازم را ندارد؛ بدنه فیلد <code>required_scope</code> را هم می‌دهد</td></tr>
+    <tr><td class="td-ltr">404</td><td><code>UNKNOWN_APPLICATION</code></td><td>شناسه‌ی اپلیکیشن وجود ندارد</td></tr>
+  </tbody>
+</table></div>
+<div class="callout callout-note">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+  <div class="callout-body">
+    <div class="callout-title">چرا پاسخ 401 نمی‌گوید مشکل چی بود؟</div>
+    <p>به‌خاطر امنیت است: اگر علت دقیق برگردانده شود، مهاجم می‌تواند حدس بزند توکنی معتبر است یا نه. خودت باید فرمت هدر و اعتبار توکن را بازبینی کنی.</p>
+  </div>
+</div>
+
+<h2 id="gateway-auth"><span class="h-hash">#</span>احراز هویت روی گیت‌وی</h2>
+<p>روی Gateway کار متفاوت است: توکن را داخل پیام <strong>Identify</strong> می‌فرستی و نه در هدر — و بدون هیچ پیشوندی:</p>
+<div class="code-block"><pre data-lang="json"><code>{
+  "op": 2,
+  "d": {
+    "token": "1501314400000098182.c2FtcGxlLXNlY3JldA",
+    "properties": {
+      "os": "Linux",
+      "browser": "Panir Client",
+      "device": "desktop"
+    }
+  }
+}</code></pre></div>
+<ul>
+  <li>توکن نامعتبر یا باطل‌شده → بسته‌شدن اتصال با کد <code>4004</code>.</li>
+  <li>فیلد <code>token</code> نباشد → بسته‌شدن با کد <code>4002</code>.</li>
+</ul>
+<p>همچنین دقت کن که Webhookها اصلاً هدر Authorization نمی‌گیرند (شناسه و توکن وب‌هوک داخل مسیر است) و Media Proxy هم هدر Authorization را نادیده می‌گیرد.</p>
+
+<div class="page-nav-next"><a href="create-bot.html"><span class="dir">صفحه‌ی قبل</span><span class="name">ساخت ربات</span></a>
+<a class="next" href="messages.html"><span class="dir">صفحه‌ی بعد</span><span class="name">پیام‌ها و امبدها</span></a></div>
+
+    <footer class="site-footer">
+      <div class="foot-brand">
+        <img src="assets/img/logo.webp" class="logo" alt="پنیر">
+        <span class="brand-name">Panir</span>
+        <span>| داکیومنت توسعه ربات</span>
+      </div>
+      <div>
+        <a href="https://panir.lol" target="_blank" rel="noopener">panir.lol</a>
+        · راهنمای توسعه‌دهندگان ربات
+      </div>
+    </footer>
+
+</main>
+</div>
+
+<div class="search-overlay" id="search-overlay" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-label="جستجو">
+    <input type="text" placeholder="عنوان بخش را جستجو کنید و Enter بزنید...">
+    <div class="search-results"></div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

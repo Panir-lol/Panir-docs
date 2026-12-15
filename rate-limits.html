@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محدودیت نرخ — داکیومنت ربات پنیر</title>
+<meta name="description" content="سیستم باکت، هدرهای Rate Limit و رفتار صحیح با پاسخ 429">
+<link rel="icon" type="image/png" href="assets/img/favicon-32.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="rate-limits">
+
+<header class="site-header">
+  <button class="header-btn icon-only menu-toggle" id="menu-toggle" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a href="index.html" class="brand" aria-label="Panir Docs">
+    <img src="assets/img/logo.webp" class="brand-logo" alt="لوگوی پنیر">
+    <span class="brand-name">Panir</span>
+    <span class="brand-tag">داکیومنت ربات</span>
+  </a>
+  <div class="header-actions">
+    <a class="header-btn" href="https://panir.lol" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg><span>panir.lol</span></a>
+    <button class="header-btn icon-only" id="theme-toggle" aria-label="تغییر تم"></button>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="search-box" id="sidebar-search" role="button" tabindex="0" title="جستجو (Ctrl+K)">
+      <input type="text" placeholder="جستجو در داکیومنت..." readonly>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <nav aria-label="ناوبری اصلی">
+<div class="nav-group"><div class="nav-group-title">شروع</div>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg><span>خانه</span></a>
+<a class="nav-link" href="start.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3.3 2-4c1.6-.9 4 0 4 0"/><path d="M12 15v5s3.3-.6 4-2c.9-1.6 0-4 0-4"/></svg><span>شروع به کار</span></a>
+<a class="nav-link" href="create-bot.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 17h5"/></svg><span>ساخت ربات</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">مرجع API</div>
+<a class="nav-link" href="auth.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7"/><path d="m16 5 3 3"/><path d="m13.5 7.5 3 3"/></svg><span>احراز هویت و توکن</span></a>
+<a class="nav-link" href="messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.8-.8L3 20l1-5.3a8 8 0 0 1-.9-3.2A8.4 8.4 0 0 1 11.5 3a8.4 8.4 0 0 1 9.5 8.5Z"/><path d="M8 10.5h8M8 13.5h5"/></svg><span>پیام‌ها و امبدها</span></a>
+<a class="nav-link" href="gateway.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5z"/></svg><span>گیت‌وی و رویدادها</span></a>
+<a class="nav-link active" href="rate-limits.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-4"/><path d="M19 16.5 21 18l-1.5 2.5"/></svg><span>محدودیت نرخ</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">مثال‌ها</div>
+<a class="nav-link" href="examples.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/></svg><span>مثال عملی</span></a>
+</div>
+    </nav>
+    <div class="sidebar-foot">
+      این داکیومنت برای توسعه‌ی ربات روی
+      <a href="https://panir.lol" target="_blank" rel="noopener">Panir.lol</a>
+      نوشته شده است.
+    </div>
+  </aside>
+
+  <main class="content doc">
+
+
+<div class="doc-header">
+  <span class="doc-breadcrumb">مرجع API</span>
+  <h1 class="doc-title">محدودیت نرخ (Rate Limits)</h1>
+  <p class="doc-lead">سیستم باکت‌ها، هدرهای کنترل نرخ، پاسخ 429 و الگوی درست retry — طوری که ربات‌ت هرگز بن نشود.</p>
+</div>
+
+<h2 id="buckets"><span class="h-hash">#</span>سیستم باکت</h2>
+<p>هر عملیات HTTP و Admin یک <strong>باکت</strong> دارد و سهمیه‌ها به‌ازای هر فراخوان جدا شمرده می‌شود — سشن کاربر، توکن بات، کلید Admin و اپلیکیشن OAuth2 هر کدام فراخوان مستقل‌اند. نام باکت با پارامترهای مسیر هم می‌آید؛ مثلاً <code>guild:emojis:list::guild_id</code> یعنی برای هر گیلد سهمیه‌ی مستقل.</p>
+<ul>
+  <li>درخواست‌های بدون اعتبارنامه به‌جای باکت اکانت، از سهمیه‌ی IP استفاده می‌کنند (برای IPv6 کل /64 یک حساب است).</li>
+  <li>باکت‌ها به‌صورت پیوسته پر می‌شوند، نه یک‌باره در بازه.</li>
+  <li>حتی درخواست‌هایی که با خطا رد می‌شوند هم از سهمیه کم می‌کنند.</li>
+  <li>اجرا کردن وب‌هوک‌ها به سقف سراسری حساب نمی‌شود.</li>
+</ul>
+
+<h2 id="headers"><span class="h-hash">#</span>هدرهای Rate Limit</h2>
+<p>پاسخ‌های API این هدرها را می‌دهند:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>هدر</th><th>معنی</th></tr></thead>
+  <tbody>
+    <tr><td class="td-ltr"><code>X-RateLimit-Limit</code></td><td>سقف درخواست در این باکت</td></tr>
+    <tr><td class="td-ltr"><code>X-RateLimit-Remaining</code></td><td>چند درخواست مانده</td></tr>
+    <tr><td class="td-ltr"><code>X-RateLimit-Reset</code></td><td>لحظه‌ی پر‌شدن مجدد باکت (زمان یونیکس)</td></tr>
+    <tr><td class="td-ltr"><code>X-RateLimit-Reset-After</code></td><td>چند ثانیه تا پر شدن مجدد</td></tr>
+    <tr><td class="td-ltr"><code>X-RateLimit-Bucket</code></td><td>شناسه‌ی باکت — برای صف‌بندی درخواست‌ها</td></tr>
+    <tr><td class="td-ltr"><code>X-RateLimit-Scope</code></td><td>دامنه‌ی محدودیت</td></tr>
+    <tr><td class="td-ltr"><code>X-RateLimit-Global</code></td><td><code>true</code> یعنی محدودیت سراسری فعال شده</td></tr>
+    <tr><td class="td-ltr"><code>Retry-After</code></td><td>چند ثانیه صبر کن (گرد‌شده به عدد صحیح)</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="response-429"><span class="h-hash">#</span>پاسخ 429</h2>
+<p>وقتی از سقف عبور کنی، پاسخ 429 با این ساختار می‌آید:</p>
+<div class="code-block"><pre data-lang="json"><code>{
+  "code": "RATE_LIMITED",
+  "message": "You're being rate limited.",
+  "global": false,
+  "retry_after": 0.428
+}</code></pre></div>
+<p>مقدار <code>retry_after</code> در بدنه دقیق است (اعشاری برای باکت‌ها)؛ مقدار هدر <code>Retry-After</code> به ثانیه‌ی صحیح گرد شده، پس بدنه را ملاک بگیر.</p>
+
+<h2 id="global"><span class="h-hash">#</span>محدودیت سراسری</h2>
+<ul>
+  <li>سقف استاندارد: <strong>۵۰ درخواست در ثانیه</strong> برای هر فراخوان.</li>
+  <li>عملیات‌های فلگ‌دار <code>HIGH_GLOBAL_RATE_LIMIT</code> تا ۱٬۲۰۰ درخواست در ثانیه اجازه دارند.</li>
+  <li>فلگ <code>RATE_LIMIT_BYPASS</code> از باکت سراسری و مسیری می‌گذرد ولی محدودیت‌های خود handler باقی می‌ماند.</li>
+</ul>
+
+<h2 id="handling"><span class="h-hash">#</span>رفتار صحیح با 429</h2>
+<div class="steps">
+  <div class="step"><h4>مقدار retry_after را رعایت کن</h4><p>دقیقاً به‌اندازه‌ی بدنه‌ی پاسخ صبر کن، نه کمتر — retry زودتر دوباره 429 می‌گیرد.</p></div>
+  <div class="step"><h4>اگر global بود، همه‌چیز را متوقف کن</h4><p>وقتی <code>global: true</code> است، همه‌ی درخواست‌های همان توکن را متوقف کن تا پایان retry_after.</p></div>
+  <div class="step"><h4>قبل از رسیدن به سقف، خودت را کم کن</h4><p>هدر <code>X-RateLimit-Remaining</code> را در پاسخ‌های موفق ببین و وقتی به صفر نزدیک می‌شود، صف ارسال را آهسته کن.</p></div>
+  <div class="step"><h4>بر اساس باکت صف بزن</h4><p>درخواست‌های یک باکت را پشت هم نزن؛ با شناسه‌ی <code>X-RateLimit-Bucket</code> صف‌های جدا بساز.</p></div>
+</div>
+<div class="callout callout-warn">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  <div class="callout-body">
+    <div class="callout-title">Retry بدون صبر = بدتر شدن</div>
+    <p>تکرار سریع درخواست بعد از 429 فقط سهمیه را زودتر می‌سوزاند و ممکن است مدت محدودیت را طولانی‌تر کند. Backoff نمایی + احترام به retry_after قانون طلایی است.</p>
+  </div>
+</div>
+
+<h2 id="gw-limits"><span class="h-hash">#</span>محدودیت‌های خاص گیت‌وی</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>مورد</th><th>سقف</th></tr></thead>
+  <tbody>
+    <tr><td>Identify / Resume از یک IP</td><td>۳۰۰ در ۶۰ ثانیه</td></tr>
+    <tr><td>سشن‌های هم‌زمان هر کاربر</td><td>۱۰۰ (برای بات‌ها نامحدود)</td></tr>
+    <tr><td>Request Guild Members برای لیست کامل یک گیلد</td><td>یک‌بار در ۳۰ ثانیه (رد شدن با op 8 و رویداد RATE_LIMITED)</td></tr>
+    <tr><td>اعضای هر شارد</td><td>۲٬۵۰۰ گیلد</td></tr>
+    <tr><td>حجم هر پیام کلاینت روی سوکت</td><td>۱۶٬۳۸۴ بایت (بیشتر = بسته‌شدن با 4002)</td></tr>
+  </tbody>
+</table></div>
+
+<div class="page-nav-next"><a href="gateway.html"><span class="dir">صفحه‌ی قبل</span><span class="name">گیت‌وی و رویدادها</span></a>
+<a class="next" href="examples.html"><span class="dir">صفحه‌ی بعد</span><span class="name">مثال عملی</span></a></div>
+
+    <footer class="site-footer">
+      <div class="foot-brand">
+        <img src="assets/img/logo.webp" class="logo" alt="پنیر">
+        <span class="brand-name">Panir</span>
+        <span>| داکیومنت توسعه ربات</span>
+      </div>
+      <div>
+        <a href="https://panir.lol" target="_blank" rel="noopener">panir.lol</a>
+        · راهنمای توسعه‌دهندگان ربات
+      </div>
+    </footer>
+
+</main>
+</div>
+
+<div class="search-overlay" id="search-overlay" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-label="جستجو">
+    <input type="text" placeholder="عنوان بخش را جستجو کنید و Enter بزنید...">
+    <div class="search-results"></div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

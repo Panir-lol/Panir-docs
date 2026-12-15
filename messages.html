@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پیام‌ها و امبدها — داکیومنت ربات پنیر</title>
+<meta name="description" content="ارسال، ویرایش و حذف پیام، واکنش‌ها و امبدها در API پنیر">
+<link rel="icon" type="image/png" href="assets/img/favicon-32.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="messages">
+
+<header class="site-header">
+  <button class="header-btn icon-only menu-toggle" id="menu-toggle" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a href="index.html" class="brand" aria-label="Panir Docs">
+    <img src="assets/img/logo.webp" class="brand-logo" alt="لوگوی پنیر">
+    <span class="brand-name">Panir</span>
+    <span class="brand-tag">داکیومنت ربات</span>
+  </a>
+  <div class="header-actions">
+    <a class="header-btn" href="https://panir.lol" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg><span>panir.lol</span></a>
+    <button class="header-btn icon-only" id="theme-toggle" aria-label="تغییر تم"></button>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="search-box" id="sidebar-search" role="button" tabindex="0" title="جستجو (Ctrl+K)">
+      <input type="text" placeholder="جستجو در داکیومنت..." readonly>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <nav aria-label="ناوبری اصلی">
+<div class="nav-group"><div class="nav-group-title">شروع</div>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg><span>خانه</span></a>
+<a class="nav-link" href="start.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3.3 2-4c1.6-.9 4 0 4 0"/><path d="M12 15v5s3.3-.6 4-2c.9-1.6 0-4 0-4"/></svg><span>شروع به کار</span></a>
+<a class="nav-link" href="create-bot.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 17h5"/></svg><span>ساخت ربات</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">مرجع API</div>
+<a class="nav-link" href="auth.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7"/><path d="m16 5 3 3"/><path d="m13.5 7.5 3 3"/></svg><span>احراز هویت و توکن</span></a>
+<a class="nav-link active" href="messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.8-.8L3 20l1-5.3a8 8 0 0 1-.9-3.2A8.4 8.4 0 0 1 11.5 3a8.4 8.4 0 0 1 9.5 8.5Z"/><path d="M8 10.5h8M8 13.5h5"/></svg><span>پیام‌ها و امبدها</span></a>
+<a class="nav-link" href="gateway.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5z"/></svg><span>گیت‌وی و رویدادها</span></a>
+<a class="nav-link" href="rate-limits.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-4"/><path d="M19 16.5 21 18l-1.5 2.5"/></svg><span>محدودیت نرخ</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">مثال‌ها</div>
+<a class="nav-link" href="examples.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/></svg><span>مثال عملی</span></a>
+</div>
+    </nav>
+    <div class="sidebar-foot">
+      این داکیومنت برای توسعه‌ی ربات روی
+      <a href="https://panir.lol" target="_blank" rel="noopener">Panir.lol</a>
+      نوشته شده است.
+    </div>
+  </aside>
+
+  <main class="content doc">
+
+
+<div class="doc-header">
+  <span class="doc-breadcrumb">مرجع API</span>
+  <h1 class="doc-title">پیام‌ها و امبدها</h1>
+  <p class="doc-lead">ارسال، ویرایش و حذف پیام، واکنش‌ها، حالت تایپ و ساخت امبدهای غنی — پرکاربردترین بخش API برای ربات‌ها.</p>
+</div>
+
+<h2 id="create-message"><span class="h-hash">#</span>ارسال پیام</h2>
+<div class="route-line"><span class="method method-POST">POST</span><span class="route-path">/v1/channels/{channel_id}/messages</span></div>
+<p>ساده‌ترین پیام فقط یک <code>content</code> دارد:</p>
+<div class="code-block"><pre data-lang="bash"><code>curl -X POST "https://panir.lol/api/v1/channels/&lt;channel_id&gt;/messages" \
+  -H "Authorization: Bot &lt;token&gt;" \
+  -H "Content-Type: application/json" \
+  -d '{"content": "سلام از طرف پنیر!"}'</code></pre></div>
+
+<p>فیلدهای بدنه‌ی درخواست:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>فیلد</th><th>نوع</th><th>توضیح</th></tr></thead>
+  <tbody>
+    <tr><td><code>content?</code></td><td><code>?string</code></td><td>متن پیام — اگر پیام فقط مدیا باشد می‌تواند خالی باشد</td></tr>
+    <tr><td><code>nonce?</code></td><td><code>string | integer</code></td><td>شناسه‌ی خودت برای پیام — تا ۳۲ کاراکتر؛ برای ارسال مطمئن (بخش بعد)</td></tr>
+    <tr><td><code>embeds?</code></td><td><code>array[rich embed]</code></td><td>تا ۱۰ امبد (بخش امبدها)</td></tr>
+    <tr><td><code>attachments?</code></td><td><code>array</code></td><td>تا ۱۰ پیوست؛ فایل‌ها را multipart با <code>payload_json</code> می‌فرستی</td></tr>
+    <tr><td><code>message_reference?</code></td><td><code>object</code></td><td>پاسخ (Reply) یا فوروارد یک پیام دیگر</td></tr>
+    <tr><td><code>allowed_mentions?</code></td><td><code>object</code></td><td>کدام منشن‌ها اجازه‌ی نوتیفیکیشن داشته باشند</td></tr>
+    <tr><td><code>flags?</code></td><td><code>integer</code></td><td>فلگ‌ها مثل <code>SUPPRESS_EMBEDS</code> و <code>SUPPRESS_NOTIFICATIONS</code></td></tr>
+    <tr><td><code>sticker_ids?</code></td><td><code>array[snowflake]</code></td><td>حداکثر ۳ استیکر</td></tr>
+    <tr><td><code>poll?</code></td><td><code>object</code></td><td>نظرسنجی — در گیلد نیاز به <code>SEND_POLLS</code> دارد</td></tr>
+    <tr><td><code>tts?</code></td><td><code>boolean</code></td><td>متن به گفتار — نیاز به <code>SEND_TTS_MESSAGES</code></td></tr>
+  </tbody>
+</table></div>
+
+<div class="callout callout-tip">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+  <div class="callout-body">
+    <div class="callout-title">فرستادن فایل</div>
+    <p>برای پیوست کردن فایل، بدنه را به شکل <code>multipart/form-data</code> بفرست: JSON اصلی داخل فیلد <code>payload_json</code> و فایل‌ها کنارش.</p>
+  </div>
+</div>
+
+<h2 id="nonce"><span class="h-hash">#</span>nonce و ارسال مطمئن</h2>
+<p>اگر اتصال وسط ارسال پیام قطع شود و ندانی پیام ثبت شده یا نه، با <code>nonce</code> مشکل حل می‌شود:</p>
+<ul>
+  <li>پنیر nonce را تا <strong>۵ دقیقه</strong> به‌خاطر می‌سپارد.</li>
+  <li>اگر همان nonce را دوباره در همان کانال بفرستی، پیام جدید ساخته نمی‌شود؛ همان پیام قبلی را می‌گیری.</li>
+  <li>پس در retry، همیشه همان nonce قبلی را دوباره بفرست.</li>
+</ul>
+
+<h2 id="edit-delete"><span class="h-hash">#</span>ویرایش و حذف پیام</h2>
+<p>فقط پیام‌های نوع <code>DEFAULT</code> و <code>REPLY</code> قابل ویرایش/سنجاق/پاسخ هستند و پیامِ دارای نظرسنجی قابل ویرایش نیست. فیلدی که نفرستی، مقدار قبلی‌اش می‌ماند و آرایه‌های <code>embeds</code> و <code>attachments</code> جایگزین کامل می‌شوند — یعنی باید آیتم‌هایی را که می‌خواهی بمانند، دوباره بفرستی.</p>
+<div class="route-line"><span class="method method-PATCH">PATCH</span><span class="route-path">/v1/channels/{channel_id}/messages/{message_id}</span></div>
+<div class="route-line"><span class="method method-DELETE">DELETE</span><span class="route-path">/v1/channels/{channel_id}/messages/{message_id}</span></div>
+<div class="route-line"><span class="method method-POST">POST</span><span class="route-path">/v1/channels/{channel_id}/messages/bulk-delete</span></div>
+<p>مسیرهای مفید کناری: <code>GET /v1/channels/{channel_id}/messages</code> برای فهرست تاریخچه، <code>GET /v1/channels/{channel_id}/messages/{message_id}</code> برای یک پیام، و مسیرهای پین (<code>/pins</code>) برای سنجاق کردن.</p>
+
+<h2 id="reactions"><span class="h-hash">#</span>واکنش‌ها (Reactions)</h2>
+<div class="route-line"><span class="method method-PUT">PUT</span><span class="route-path">/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}/@me</span></div>
+<div class="route-line"><span class="method method-DELETE">DELETE</span><span class="route-path">/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}/@me</span></div>
+<p>هر پیام تا <strong>۳۰ اموجی متفاوت</strong> می‌تواند واکنش بگیرد (مقدار پیش‌فرض <code>max_reactions_per_message</code>) و هر اموجی تا یک میلیون کاربر. مقدار <code>{emoji}</code> برای اموجی سفارشی به شکل <code>name:id</code> و برای اموجی یونیکد خود کاراکتر است. مسیرهای کناری: گرفتن لیست کاربرانِ یک واکنش، پاک کردن واکنش‌های همه یا یک اموجی خاص.</p>
+
+<h2 id="typing"><span class="h-hash">#</span>وضعیت در حال تایپ</h2>
+<div class="route-line"><span class="method method-POST">POST</span><span class="route-path">/v1/channels/{channel_id}/typing</span></div>
+<p>اگر ربات برای ساخت پاسخ طولانی می‌کشد، با این مسیر «در حال تایپ بودن» را نشان بده تا کاربر منتظر بماند. قلب این رفتار در رویداد <code>TYPING_START</code> گیت‌وی هم دیده می‌شود.</p>
+
+<h2 id="embeds"><span class="h-hash">#</span>امبدها (Embeds)</h2>
+<p>امبد کارتِ غنی کنار پیام است — برای پنل‌های اطلاع‌رسانی، جدول‌ها و پیش‌نمایش محتوا. امبدهایی که می‌فرستی همیشه نوع <code>rich</code> دارند:</p>
+<div class="code-block"><pre data-lang="json"><code>{
+  "content": "نسخه‌ی جدید منتشر شد",
+  "embeds": [
+    {
+      "title": "Release 2.4.0",
+      "url": "https://example.com/releases/2.4.0",
+      "description": "خلاصه‌ی تغییرات این نسخه…",
+      "color": 5793266,
+      "timestamp": "2026-08-31T09:14:02.000Z",
+      "author": { "name": "Ada", "icon_url": "https://example.com/ada.png" },
+      "footer": { "text": "example.com" },
+      "fields": [
+        { "name": "Platform", "value": "Desktop", "inline": true },
+        { "name": "Size", "value": "42 MB", "inline": true }
+      ],
+      "thumbnail": { "url": "https://example.com/icon.png" }
+    }
+  ]
+}</code></pre></div>
+
+<p>سقف‌های امبد (پیش‌فرض‌های نمونه):</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>مورد</th><th>سقف</th></tr></thead>
+  <tbody>
+    <tr><td>تعداد امبد در هر پیام</td><td><code>max_embeds_per_message</code> — پیش‌فرض ۱۰</td></tr>
+    <tr><td>عنوان</td><td>۲۵۶ کاراکتر</td></tr>
+    <tr><td>توضیحات</td><td>۱ تا ۴۰۹۶ کاراکتر</td></tr>
+    <tr><td>فیلدها</td><td>حداکثر ۲۵ فیلد</td></tr>
+    <tr><td>نام نویسنده</td><td>۱ تا ۲۵۶ کاراکتر</td></tr>
+    <tr><td>متن فوتر</td><td>۱ تا ۲۰۴۸ کاراکتر</td></tr>
+    <tr><td>هر URL (امبد، تصویر و…)</td><td>۱ تا ۲۰۴۸ کاراکتر</td></tr>
+    <tr><td>رنگ</td><td>عدد صحیح RGB (مثل <code>0xF5C344</code> = 16108612)</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="permissions"><span class="h-hash">#</span>دسترسی‌های لازم</h2>
+<p>مسیرهای پیام این دسترسی‌ها را چک می‌کنند:</p>
+<ul>
+  <li>دیدن پیام‌ها نیازمند <strong>VIEW_CHANNEL</strong> است؛ در ترد هم دسترسی به کانال پدر لازم است.</li>
+  <li>در گیلد بدون <strong>READ_MESSAGE_HISTORY</strong> فقط پیام‌های بعد از cutoff گیلد را می‌بینی.</li>
+  <li>ارسال پیام نیازمند <strong>SEND_MESSAGES</strong> است و مسیرهای مدیریت مثل حذف پیام دیگران به <strong>MANAGE_MESSAGES</strong> نیاز دارند (و گیلدهای با MFA الزامی، sudo هم می‌خواهند).</li>
+  <li>در کانال‌های ۱۸+ تا وقتی اکانت اجازه‌ی محتوای بالغ ندارد، مسیرهای پیام خطای <code>NSFW_CONTENT_AGE_RESTRICTED</code> می‌دهند.</li>
+</ul>
+
+<div class="page-nav-next"><a href="auth.html"><span class="dir">صفحه‌ی قبل</span><span class="name">احراز هویت</span></a>
+<a class="next" href="gateway.html"><span class="dir">صفحه‌ی بعد</span><span class="name">گیت‌وی و رویدادها</span></a></div>
+
+    <footer class="site-footer">
+      <div class="foot-brand">
+        <img src="assets/img/logo.webp" class="logo" alt="پنیر">
+        <span class="brand-name">Panir</span>
+        <span>| داکیومنت توسعه ربات</span>
+      </div>
+      <div>
+        <a href="https://panir.lol" target="_blank" rel="noopener">panir.lol</a>
+        · راهنمای توسعه‌دهندگان ربات
+      </div>
+    </footer>
+
+</main>
+</div>
+
+<div class="search-overlay" id="search-overlay" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-label="جستجو">
+    <input type="text" placeholder="عنوان بخش را جستجو کنید و Enter بزنید...">
+    <div class="search-results"></div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

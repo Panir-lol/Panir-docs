@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ساخت ربات — داکیومنت ربات پنیر</title>
+<meta name="description" content="ساخت اپلیکیشن، گرفتن توکن بات و نصب ربات در Panir.lol">
+<link rel="icon" type="image/png" href="assets/img/favicon-32.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="create-bot">
+
+<header class="site-header">
+  <button class="header-btn icon-only menu-toggle" id="menu-toggle" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a href="index.html" class="brand" aria-label="Panir Docs">
+    <img src="assets/img/logo.webp" class="brand-logo" alt="لوگوی پنیر">
+    <span class="brand-name">Panir</span>
+    <span class="brand-tag">داکیومنت ربات</span>
+  </a>
+  <div class="header-actions">
+    <a class="header-btn" href="https://panir.lol" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg><span>panir.lol</span></a>
+    <button class="header-btn icon-only" id="theme-toggle" aria-label="تغییر تم"></button>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="search-box" id="sidebar-search" role="button" tabindex="0" title="جستجو (Ctrl+K)">
+      <input type="text" placeholder="جستجو در داکیومنت..." readonly>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <nav aria-label="ناوبری اصلی">
+<div class="nav-group"><div class="nav-group-title">شروع</div>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg><span>خانه</span></a>
+<a class="nav-link" href="start.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3.3 2-4c1.6-.9 4 0 4 0"/><path d="M12 15v5s3.3-.6 4-2c.9-1.6 0-4 0-4"/></svg><span>شروع به کار</span></a>
+<a class="nav-link active" href="create-bot.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 17h5"/></svg><span>ساخت ربات</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">مرجع API</div>
+<a class="nav-link" href="auth.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7"/><path d="m16 5 3 3"/><path d="m13.5 7.5 3 3"/></svg><span>احراز هویت و توکن</span></a>
+<a class="nav-link" href="messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.8-.8L3 20l1-5.3a8 8 0 0 1-.9-3.2A8.4 8.4 0 0 1 11.5 3a8.4 8.4 0 0 1 9.5 8.5Z"/><path d="M8 10.5h8M8 13.5h5"/></svg><span>پیام‌ها و امبدها</span></a>
+<a class="nav-link" href="gateway.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5z"/></svg><span>گیت‌وی و رویدادها</span></a>
+<a class="nav-link" href="rate-limits.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-4"/><path d="M19 16.5 21 18l-1.5 2.5"/></svg><span>محدودیت نرخ</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">مثال‌ها</div>
+<a class="nav-link" href="examples.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/></svg><span>مثال عملی</span></a>
+</div>
+    </nav>
+    <div class="sidebar-foot">
+      این داکیومنت برای توسعه‌ی ربات روی
+      <a href="https://panir.lol" target="_blank" rel="noopener">Panir.lol</a>
+      نوشته شده است.
+    </div>
+  </aside>
+
+  <main class="content doc">
+
+
+<div class="doc-header">
+  <span class="doc-breadcrumb">شروع</span>
+  <h1 class="doc-title">ساخت ربات</h1>
+  <p class="doc-lead">ساخت اپلیکیشن، گرفتن توکن بات، تنظیم پروفایل و نصب ربات در سرور — دو راه: از داخل اپلیکیشن پنیر یا مستقیم با API.</p>
+</div>
+
+<h2 id="bot-app"><span class="h-hash">#</span>ربات و اپلیکیشن چیست؟</h2>
+<p>در پنیر هر <strong>ربات</strong> ضمیمه‌ی یک <strong>اپلیکیشن</strong> است. اپلیکیشن همان OAuth2 client است که با آن می‌توانی بعداً Login با پنیر هم بدهی، و هر اپلیکیشن دقیقاً <strong>یک اکانت بات</strong> دارد. چند قاعده‌ی مهم:</p>
+<ul>
+  <li>هر کاربر می‌تواند حداکثر <strong>۲۵ اپلیکیشن</strong> داشته باشد.</li>
+  <li>شناسه‌ی کاربری بات دقیقاً برابر <strong>شناسه‌ی اپلیکیشن</strong> است.</li>
+  <li>توکن بات فقط یک‌بار — در لحظه‌ی ساخت اپلیکیشن — نشان داده می‌شود؛ بعد از آن فقط با بازنشانی توکن می‌توانی مقدار جدید بگیری.</li>
+</ul>
+
+<h2 id="create-ui"><span class="h-hash">#</span>ساخت ربات از داخل اپلیکیشن پنیر</h2>
+<div class="steps">
+  <div class="step"><h4>تنظیمات کاربری را باز کن</h4><p>در اپلیکیشن یا وب پنیر، روی آیکون چرخ‌دنده بزن تا <strong>User Settings</strong> باز شود.</p></div>
+  <div class="step"><h4>به بخش Applications برو</h4><p>در انتهای فهرست تنظیمات، گزینه‌ی <strong>Applications</strong> را پیدا کن.</p></div>
+  <div class="step"><h4>اپلیکیشن جدید بساز</h4><p>روی دکمه‌ی ساخت اپلیکیشن بزن و یک نام انتخاب کن؛ نامی که آزاد باشد، نام کاربری اولیه‌ی بات هم می‌شود.</p></div>
+  <div class="step"><h4>توکن بات را بساز و فوراً ذخیره کن</h4><p>روی <strong>Generate Bot Token</strong> بزن و مقدار را همان لحظه در جای امن نگه دار. بعد از بستن این پنجره دیگر نشان داده نمی‌شود.</p></div>
+</div>
+<div class="callout callout-warn">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  <div class="callout-body">
+    <div class="callout-title">توکن را هرگز لو نده</div>
+    <p>هر کسی توکن را داشته باشد، کنترل کامل ربات را دارد. توکن را در مخزن Git و اسکرین‌شات نگذار؛ اگر لو رفت، بلافاصله <a href="#reset-token">بازنشانی توکن</a> را انجام بده.</p>
+  </div>
+</div>
+
+<h2 id="create-api"><span class="h-hash">#</span>ساخت ربات با API</h2>
+<p>اگر دوست داری همه‌چیز را کدنویسی کنی (مثلاً برای ساخت خودکار ربات‌ها در یک پنل)، مسیر رسمی این است:</p>
+<div class="route-line"><span class="method method-POST">POST</span><span class="route-path">/v1/oauth2/applications</span></div>
+<p>این مسیر به <strong>سشن کاربر</strong> نیاز دارد (نه توکن بات) و پاسخش، اپلیکیشن ساخته‌شده را همراه با <code>client_secret</code> و <code>token</code> بات برمی‌گرداند — تنها جایی که این دو را می‌بینی. بدنه‌ی درخواست:</p>
+
+<div class="code-block"><pre data-lang="json"><code>{
+  "name": "Cheese Bot",
+  "bot_public": true,
+  "bot_require_code_grant": false,
+  "redirect_uris": ["https://example.com/callback"]
+}</code></pre></div>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>فیلد</th><th>نوع</th><th>توضیح</th></tr></thead>
+  <tbody>
+    <tr><td><code>name</code></td><td><code>string</code></td><td>نام اپلیکیشن — بین ۱ تا ۱۰۰ کاراکتر</td></tr>
+    <tr><td><code>redirect_uris?</code></td><td><code>array[string]</code></td><td>حداکثر ۱۰ آدرس بازگشت OAuth2؛ همه باید HTTPS مطلق باشند (HTTP فقط برای localhost)</td></tr>
+    <tr><td><code>bot_public?</code></td><td><code>boolean</code></td><td>هر کاربر واجد بتواند ربات را نصب کند؟ (پیش‌فرض <code>true</code>)</td></tr>
+    <tr><td><code>bot_require_code_grant?</code></td><td><code>boolean</code></td><td>نصب ربات نیازمند OAuth2 code grant باشد؟ (پیش‌فرض <code>false</code>)</td></tr>
+  </tbody>
+</table></div>
+
+<p>نکته‌های مهم این مسیر:</p>
+<ul>
+  <li>سقف ساخت: <strong>۱۰ درخواست در ساعت</strong>. اگر از ۲۵ اپلیکیشن گذشته باشی خطای <code>MAX_APPLICATIONS</code> می‌گیری.</li>
+  <li>اگر نمونه، اکانت تایید‌شده بخواهد و اکانتت تایید نباشد، خطای <code>ACCOUNT_VERIFICATION_REQUIRED</code> می‌گیری.</li>
+  <li>در برخی نمونه‌ها ممکن است هدر <code>X-Captcha-Token</code> با توکن CAPTCHA حل‌شده لازم شود (پنیر از Altcha استفاده می‌کند).</li>
+  <li>نام کاربری بات از نام اپلیکیشن گرفته می‌شود؛ اگر آزاد نبود، یک نام تصادفی ساخته می‌شود.</li>
+</ul>
+
+<h2 id="token-format"><span class="h-hash">#</span>فرمت توکن بات</h2>
+<p>توکن بات دقیقاً این شکل را دارد:</p>
+<div class="code-block"><pre data-lang="txt"><code>&lt;application_id&gt;.&lt;secret&gt;
+
+مثال: 1501314400000098182.c2FtcGxlLXNlY3JldA</code></pre></div>
+<p>وقتی از توکن استفاده می‌کنی، کل رشته را در هدر <code>Authorization</code> با پیشوند <code>Bot</code> می‌گذاری — جزئیات کامل در صفحه‌ی <a href="auth.html">احراز هویت</a>. روی گیت‌وی اما توکن را <strong>بدون هیچ پیشوندی</strong> می‌فرستی.</p>
+
+<h2 id="bot-profile"><span class="h-hash">#</span>تنظیم پروفایل ربات</h2>
+<p>نام کاربری، آواتار، بنر و بیو ربات را از این مسیر عوض می‌کنی:</p>
+<div class="route-line"><span class="method method-PATCH">PATCH</span><span class="route-path">/v1/oauth2/applications/{application_id}/bot</span></div>
+<div class="code-block"><pre data-lang="json"><code>{
+  "username": "CheeseBot",
+  "bio": "ربات رسمی پنیر — پیتزا بدون پنیر ممنوع",
+  "avatar": "data:image/png;base64,iVBORw0KGgo..."
+}</code></pre></div>
+<ul>
+  <li>نام کاربری فقط حروف، عدد و زیرخط و بین <strong>۱ تا ۳۲ کاراکتر</strong>.</li>
+  <li>تغییر نام (بیش از تغییر بزرگی/کوچکی حروف) به بات یک discriminator تصادفی جدید می‌دهد و سقفش <strong>۵ بار در ۳ ساعت</strong> است؛ بیشتر از آن خطای <code>USERNAME_CHANGED_TOO_MANY_TIMES</code> می‌گیری.</li>
+  <li>بیو تا <strong>۱۰۲۴ کاراکتر</strong>؛ تصاویر باید base64 باشند و در سقف <code>avatar_max_size</code> نمونه جا شوند.</li>
+  <li>با فیلد <code>bot_flags</code> می‌توانی فلگ <code>FRIENDLY_BOT</code> (پذیرش خودکار درخواست دوستی) یا <code>FRIENDLY_BOT_MANUAL_APPROVAL</code> را ست یا پاک کنی.</li>
+</ul>
+
+<h2 id="reset-token"><span class="h-hash">#</span>بازنشانی توکن</h2>
+<div class="route-line"><span class="method method-POST">POST</span><span class="route-path">/v1/oauth2/applications/{application_id}/bot/reset-token</span></div>
+<p>توکن جدید صادر می‌کند و همان لحظه:</p>
+<ul>
+  <li>توکن قبلی <strong>برای همیشه غیرفعال</strong> می‌شود.</li>
+  <li>همه‌ی سشن‌های Gateway ربات قطع می‌شوند و فقط با توکن جدید می‌توانند وصل شوند.</li>
+</ul>
+<p>این مسیر نیاز به <strong>ورود دو-مرحله‌ای</strong> و تأیید sudo دارد (بدنه، آبجکت sudo verification است). سقف آن ۱۰ بار در ساعت برای هر اپلیکیشن است.</p>
+
+<h2 id="install-guild"><span class="h-hash">#</span>نصب ربات در سرور</h2>
+<p>اگر <code>bot_public</code> اپلیکیشن <code>true</code> باشد، هر کاربرِ واجد شرایط می‌تواند ربات را در سرورهایی که دسترسی لازم را دارد نصب کند؛ نصب از طریق صفحه‌ی رضایت OAuth2 انجام می‌شود و در همان قدم می‌تواند دسترسی‌های OAuth2 (مثل اسکوپ <code>bot</code>) را هم بگیرد. اگر <code>bot_require_code_grant</code> را روشن کرده باشی، نصب نیازمند عبور از جریان OAuth2 code grant است.</p>
+<p>بعد از نصب، به‌محض اتصال گیت‌وی، ربات برای هر سرور جدید یک رویداد <strong>GUILD_CREATE</strong> می‌گیرد و می‌فهمد کجا حضور دارد. اعضای اولیه هم داخل همان رویداد می‌آیند و برای گرفتن همه‌ی اعضا از فرمان Request Guild Members استفاده می‌کنیم (صفحه‌ی <a href="gateway.html">گیت‌وی</a>).</p>
+
+<h2 id="delete-app"><span class="h-hash">#</span>حذف اپلیکیشن</h2>
+<div class="route-line"><span class="method method-DELETE">DELETE</span><span class="route-path">/v1/oauth2/applications/{application_id}</span></div>
+<p>حذف اپلیکیشن <strong>برگشت‌ناپذیر</strong> است: توکن و secret فوراً می‌میرند، ربات از همه‌ی سرورها خارج می‌شود و اکانتش به <code>DeletedUser#0000</code> تبدیل می‌شود. این مسیر هم دو-مرحله‌ای و sudo می‌خواهد.</p>
+
+<div class="page-nav-next"><a href="start.html"><span class="dir">صفحه‌ی قبل</span><span class="name">شروع به کار</span></a>
+<a class="next" href="auth.html"><span class="dir">صفحه‌ی بعد</span><span class="name">احراز هویت</span></a></div>
+
+    <footer class="site-footer">
+      <div class="foot-brand">
+        <img src="assets/img/logo.webp" class="logo" alt="پنیر">
+        <span class="brand-name">Panir</span>
+        <span>| داکیومنت توسعه ربات</span>
+      </div>
+      <div>
+        <a href="https://panir.lol" target="_blank" rel="noopener">panir.lol</a>
+        · راهنمای توسعه‌دهندگان ربات
+      </div>
+    </footer>
+
+</main>
+</div>
+
+<div class="search-overlay" id="search-overlay" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-label="جستجو">
+    <input type="text" placeholder="عنوان بخش را جستجو کنید و Enter بزنید...">
+    <div class="search-results"></div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

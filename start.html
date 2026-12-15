@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شروع به کار — داکیومنت ربات پنیر</title>
+<meta name="description" content="معماری HTTP API و Gateway، آدرس‌های پایه و Snowflake در Panir.lol">
+<link rel="icon" type="image/png" href="assets/img/favicon-32.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="start">
+
+<header class="site-header">
+  <button class="header-btn icon-only menu-toggle" id="menu-toggle" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a href="index.html" class="brand" aria-label="Panir Docs">
+    <img src="assets/img/logo.webp" class="brand-logo" alt="لوگوی پنیر">
+    <span class="brand-name">Panir</span>
+    <span class="brand-tag">داکیومنت ربات</span>
+  </a>
+  <div class="header-actions">
+    <a class="header-btn" href="https://panir.lol" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg><span>panir.lol</span></a>
+    <button class="header-btn icon-only" id="theme-toggle" aria-label="تغییر تم"></button>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="search-box" id="sidebar-search" role="button" tabindex="0" title="جستجو (Ctrl+K)">
+      <input type="text" placeholder="جستجو در داکیومنت..." readonly>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <nav aria-label="ناوبری اصلی">
+<div class="nav-group"><div class="nav-group-title">شروع</div>
+<a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg><span>خانه</span></a>
+<a class="nav-link active" href="start.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3.3 2-4c1.6-.9 4 0 4 0"/><path d="M12 15v5s3.3-.6 4-2c.9-1.6 0-4 0-4"/></svg><span>شروع به کار</span></a>
+<a class="nav-link" href="create-bot.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 17h5"/></svg><span>ساخت ربات</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">مرجع API</div>
+<a class="nav-link" href="auth.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7"/><path d="m16 5 3 3"/><path d="m13.5 7.5 3 3"/></svg><span>احراز هویت و توکن</span></a>
+<a class="nav-link" href="messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.8-.8L3 20l1-5.3a8 8 0 0 1-.9-3.2A8.4 8.4 0 0 1 11.5 3a8.4 8.4 0 0 1 9.5 8.5Z"/><path d="M8 10.5h8M8 13.5h5"/></svg><span>پیام‌ها و امبدها</span></a>
+<a class="nav-link" href="gateway.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5z"/></svg><span>گیت‌وی و رویدادها</span></a>
+<a class="nav-link" href="rate-limits.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12l4-4"/><path d="M19 16.5 21 18l-1.5 2.5"/></svg><span>محدودیت نرخ</span></a>
+</div>
+<div class="nav-group"><div class="nav-group-title">مثال‌ها</div>
+<a class="nav-link" href="examples.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/></svg><span>مثال عملی</span></a>
+</div>
+    </nav>
+    <div class="sidebar-foot">
+      این داکیومنت برای توسعه‌ی ربات روی
+      <a href="https://panir.lol" target="_blank" rel="noopener">Panir.lol</a>
+      نوشته شده است.
+    </div>
+  </aside>
+
+  <main class="content doc">
+
+
+<div class="doc-header">
+  <span class="doc-breadcrumb">شروع</span>
+  <h1 class="doc-title">شروع به کار</h1>
+  <p class="doc-lead">معماری ارتباط با پنیر، آدرس‌های پایه و مفاهیمی که قبل از نوشتن اولین خط کد باید بدانی.</p>
+</div>
+
+<h2 id="panir-chist"><span class="h-hash">#</span>پنیر چیست؟</h2>
+<p><strong>Panir.lol</strong> یک پلتفرم چت برای گروه‌ها و اجتماع‌هاست؛ سرور می‌سازی، کانال باز می‌کنی و با بقیه حرف می‌زنی. <strong>ربات‌ها</strong> هم اعضایی مثل خودت هستند — فقط به‌جای رابط کاربری، با API رسمی پنیر حرف می‌زنند: پیام می‌فرستند، رویدادها را گوش می‌دهند و کارها را خودکار می‌کنند.</p>
+<p>ارتباط با پنیر دو پایه دارد:</p>
+<ul>
+  <li><strong>HTTP API</strong> — برای خواندن و تغییر دادن کاربران، سرورها (گیلدها)، کانال‌ها و پیام‌ها. همه‌ی عملیات‌های «انجام بده» از این مسیر می‌گذرند.</li>
+  <li><strong>Gateway</strong> — یک اتصال WebSocket دائمی که رویدادها (مثل رسیدن پیام جدید یا عضو جدید) را به ربات تحویل می‌دهد.</li>
+</ul>
+<p>الگوی کار یک ربات ساده است: با HTTP فرمان می‌زنی (مثلاً پیام بفرست)، و با Gateway رویدادها را گوش می‌دهی (مثلاً «کسی پیام داد»).</p>
+
+<div class="callout callout-tip">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+  <div class="callout-body">
+    <div class="callout-title">از دیسکورد می‌آیی؟</div>
+    <p>API پنیر عمداً با بخش بزرگی از Discord API هم‌خوان است. اگر ربات دیسکورد داری، معمولاً با تغییر آدرس‌ها و کمی دست‌کاری، همان ربات روی پنیر کار می‌کند.</p>
+  </div>
+</div>
+
+<h2 id="api-base"><span class="h-hash">#</span>آدرس‌های پایه‌ی پنیر</h2>
+<p>همه‌ی ارتباطات ربات با پنیر از سه آدرس پایه می‌گذرد. این‌ها را در یک ثابت نگه دار تا اگر روزی دامنه عوض شد، فقط همان یک جا را تغییر بدهی:</p>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>کاربرد</th><th>آدرس</th></tr></thead>
+  <tbody>
+    <tr><td>پایه‌ی همه‌ی درخواست‌های HTTP</td><td class="td-ltr">https://panir.lol/api</td></tr>
+    <tr><td>اتصال WebSocket رویدادها (Gateway)</td><td class="td-ltr">wss://panir.lol/gateway</td></tr>
+    <tr><td>پروکسی مدیا و بارگذاری فایل</td><td class="td-ltr">https://panir.lol/media</td></tr>
+  </tbody>
+</table></div>
+
+<p>درخواست‌های ربات به پایه‌ی API زده می‌شود و مسیرها همیشه با <code>/v1</code> ادامه پیدا می‌کنند؛ مثلاً <code>https://panir.lol/api/v1/users/@me</code>. اگر همه‌ی آدرس‌ها را نسبت به یک ثابت بنویسی، بقیه‌ی کد هیچ‌وقت نیازی به تغییر ندارد و اگر روزی دامنه عوض شد فقط همان یک جا را عوض می‌کنی.</p>
+
+<h2 id="routes"><span class="h-hash">#</span>مسیرها و نسخه‌ی API</h2>
+<p>همه‌ی مسیرهای HTTP زیر پوشه‌ی <code>/v1</code> قرار دارند و ساختارشان همیشه همین شکل است:</p>
+<div class="route-line"><span class="method method-GET">GET</span><span class="route-path">/v1/users/@me</span></div>
+<div class="route-line"><span class="method method-POST">POST</span><span class="route-path">/v1/channels/{channel_id}/messages</span></div>
+<p>پاسخ‌ها JSON هستند و خطاها هم با همان قالب JSON و یک <code>code</code> انگلیسی برمی‌گردند (مثل <code>UNKNOWN_CHANNEL</code>). جزئیات کامل خطاها را در صفحه‌ی <a href="auth.html">احراز هویت</a> می‌بینی.</p>
+
+<h2 id="snowflake"><span class="h-hash">#</span>شناسه‌ها (Snowflake)</h2>
+<p>تقریباً همه‌ی موجودیت‌ها در پنیر — کاربر، سرور، کانال، پیام، اموجی و… — شناسه‌ای از نوع <strong>Snowflake</strong> دارند: یک عدد صحیح بزرگ که زمان ساخت موجودیت هم داخلش کدگذاری شده و به همین دلیل مرتب‌سازی بر اساس شناسه، تقریباً مرتب‌سازی زمانی هم هست.</p>
+<ul>
+  <li>در بدنه‌های JSON، شناسه‌ها به شکل <strong>رشته‌ی عددی</strong> ارسال و دریافت می‌شوند؛ چون عدد در زبان‌هایی مثل JavaScript از حد دقت عدد صحیح (2<sup>53</sup>−1) بزرگ‌تر می‌شود، این رشته را هرگز به number تبدیل نکن.</li>
+  <li>شناسه‌ی کاربری بات دقیقاً برابر شناسه‌ی اپلیکیشن آن است.</li>
+  <li>در فرمول شاردینگ گیت‌وی هم مستقیماً از بیت‌های شناسه استفاده می‌شود: <code>(guild_id >> 22) % shard_count</code>.</li>
+</ul>
+
+<h2 id="field-notation"><span class="h-hash">#</span>قواعد فیلدها</h2>
+<p>در جدول‌های فیلد، قلم‌گذاری به این شکل است و در سراسر این داکیومنت یکسان است:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>نماد</th><th>معنا</th></tr></thead>
+  <tbody>
+    <tr><td><code>name</code></td><td>اجباری و نمی‌تواند <code>null</code> باشد</td></tr>
+    <tr><td><code>name?</code></td><td>اختیاری؛ اما اگر فرستاده شود نمی‌تواند <code>null</code> باشد</td></tr>
+    <tr><td><code>?string</code></td><td>اجباری است ولی مقدار <code>null</code> می‌پذیرد</td></tr>
+    <tr><td><code>?string?</code></td><td>می‌تواند ارسال نشود یا <code>null</code> باشد</td></tr>
+  </tbody>
+</table></div>
+<p>در بدنه‌ی درخواست‌ها، «نیافرستادنِ فیلد» و «فرستادنِ <code>null</code>» می‌توانند معنی متفاوتی داشته باشند؛ هر Endpoint در مستندات رسمی می‌گوید کدام‌یک چه رفتاری دارد.</p>
+
+<h2 id="requirements"><span class="h-hash">#</span>پیش‌نیازها و کتابخانه‌ها</h2>
+<p>برای دنبال کردن این داکیومنت به چیز خاصی نیاز نیست؛ فقط:</p>
+<ul>
+  <li><strong>Node.js 18+</strong> یا <strong>Python 3.10+</strong> — برای مثال‌های این داکیومنت.</li>
+  <li>کتابخانه‌ی WebSocket — مثل <code>ws</code> در Node یا <code>websockets</code> در Python.</li>
+  <li>یک اکانت روی پنیر برای ساخت اپلیکیشن.</li>
+</ul>
+<p>در این داکیومنت از هیچ کتابخانه‌ی خاصی استفاده نمی‌کنیم؛ همه‌ی مثال‌ها با <code>fetch</code> / <code>requests</code> و کتابخانه‌ی استاندارد WebSocket نوشته شده‌اند تا خود API را عمیق یاد بگیری. بعد از آن، هر کتابخانه یا SDK که برای پنیر پیدا کنی برایت شفاف خواهد بود — چون همه‌شان در نهایت همین مسیرهای HTTP و همین اتصال WebSocket را پشت صحنه صدا می‌زنند.</p>
+
+<h2 id="tools"><span class="h-hash">#</span>ابزارهای تست سریع</h2>
+<p>قبل از نوشتن کد، با این ابزارها می‌توانی API را دستی امتحان کنی:</p>
+<div class="code-block"><pre data-lang="bash"><code># خواندن کاربر خودِ بات (توکن را جایگزین کن)
+curl -H "Authorization: Bot &lt;token&gt;" https://panir.lol/api/v1/users/@me
+
+# تست اتصال Gateway بدون کد (wscat)
+npx wscat -c "wss://panir.lol/gateway/?v=1&amp;encoding=json"</code></pre></div>
+
+<div class="page-nav-next"><a href="create-bot.html"><span class="dir">صفحه‌ی بعد</span><span class="name">ساخت ربات</span></a></div>
+
+    <footer class="site-footer">
+      <div class="foot-brand">
+        <img src="assets/img/logo.webp" class="logo" alt="پنیر">
+        <span class="brand-name">Panir</span>
+        <span>| داکیومنت توسعه ربات</span>
+      </div>
+      <div>
+        <a href="https://panir.lol" target="_blank" rel="noopener">panir.lol</a>
+        · راهنمای توسعه‌دهندگان ربات
+      </div>
+    </footer>
+
+</main>
+</div>
+
+<div class="search-overlay" id="search-overlay" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-label="جستجو">
+    <input type="text" placeholder="عنوان بخش را جستجو کنید و Enter بزنید...">
+    <div class="search-results"></div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
