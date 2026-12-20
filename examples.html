@@ -18,7 +18,7 @@
     <span class="brand-tag">داکیومنت ربات</span>
   </a>
   <div class="header-actions">
-    <a class="header-btn" href="https://panir.lol" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg><span>panir.lol</span></a>
+    <a class="header-btn" href="https://app.panir.lol" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg><span>app.panir.lol</span></a>
     <button class="header-btn icon-only" id="theme-toggle" aria-label="تغییر تم"></button>
   </div>
 </header>
@@ -50,7 +50,7 @@
     </nav>
     <div class="sidebar-foot">
       این داکیومنت برای توسعه‌ی ربات روی
-      <a href="https://panir.lol" target="_blank" rel="noopener">Panir.lol</a>
+      <a href="https://app.panir.lol" target="_blank" rel="noopener">Panir.lol</a>
       نوشته شده است.
     </div>
   </aside>
@@ -74,7 +74,7 @@
 
 <h2 id="curl"><span class="h-hash">#</span>ارسال پیام با curl</h2>
 <p>سریع‌ترین تست: پیامی دستی به یک کانال بفرست تا از سلامت توکن مطمئن شوی.</p>
-<div class="code-block"><pre data-lang="bash"><code>curl -X POST "https://panir.lol/api/v1/channels/&lt;CHANNEL_ID&gt;/messages" \
+<div class="code-block"><pre data-lang="bash"><code>curl -X POST "https://app.panir.lol/api/v1/channels/&lt;CHANNEL_ID&gt;/messages" \
   -H "Authorization: Bot $PANIR_BOT_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"content": "اولین پیام ربات من روی پنیر!"}'</code></pre></div>
@@ -87,8 +87,8 @@
 import WebSocket from "ws";
 
 const TOKEN = process.env.PANIR_BOT_TOKEN;
-const API = "https://panir.lol/api/v1";
-const GW = "wss://panir.lol/gateway/?v=1&amp;encoding=json";
+const API = "https://app.panir.lol/api/v1";
+const GW = "wss://app.panir.lol/gateway/?v=1&amp;encoding=json";
 
 let ws = null;
 let seq = null;          // آخرین شماره‌ی Dispatch — برای قلب‌زنی و Resume
@@ -195,8 +195,8 @@ import aiohttp
 import websockets
 
 TOKEN = os.environ["PANIR_BOT_TOKEN"]
-API = "https://panir.lol/api/v1"
-GW = "wss://panir.lol/gateway/?v=1&amp;encoding=json"
+API = "https://app.panir.lol/api/v1"
+GW = "wss://app.panir.lol/gateway/?v=1&amp;encoding=json"
 
 state = {"seq": None, "session_id": None, "bot_user_id": None}
 
@@ -342,7 +342,7 @@ asyncio.run(run())</code></pre></div>
         <span>| داکیومنت توسعه ربات</span>
       </div>
       <div>
-        <a href="https://panir.lol" target="_blank" rel="noopener">panir.lol</a>
+        <a href="https://app.panir.lol" target="_blank" rel="noopener">app.panir.lol</a>
         · راهنمای توسعه‌دهندگان ربات
       </div>
     </footer>

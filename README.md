@@ -63,4 +63,4 @@ wrangler pages deploy . --project-name panir-docs --branch main
 - فایل `_headers` کش طولانی برای assetها و کش صفر برای HTML تنظیم کرده؛ بدون آن هم سایت کار می‌کند.
 - هیچ متغیر محیطی و Secret لازم نیست — همه‌چیز ایستاست.
 - برای **ربات** خودش به سرور دائمی (VPS و…) نیاز داری؛ Cloudflare Pages فقط برای این داکیومنت است (توضیح در صفحه‌ی مثال عملی).
-- آدرس‌های پایه‌ی پنیر: REST `https://panir.lol/api/v1` · Gateway `wss://panir.lol/gateway` · مدیا `https://panir.lol/media`
+- آدرس‌های پایه‌ی پنیر: REST `https://app.panir.lol/api/v1` · Gateway `wss://app.panir.lol/gateway` · مدیا `https://app.panir.lol/media`
