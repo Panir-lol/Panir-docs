@@ -87,13 +87,13 @@
 <div class="table-wrap"><table>
   <thead><tr><th>کاربرد</th><th>آدرس</th></tr></thead>
   <tbody>
-    <tr><td>پایه‌ی همه‌ی درخواست‌های HTTP</td><td class="td-ltr">https://app.panir.lol/api</td></tr>
+    <tr><td>پایه‌ی همه‌ی درخواست‌های HTTP</td><td class="td-ltr">https://api.panir.lol</td></tr>
     <tr><td>اتصال WebSocket رویدادها (Gateway)</td><td class="td-ltr">wss://app.panir.lol/gateway</td></tr>
     <tr><td>پروکسی مدیا و بارگذاری فایل</td><td class="td-ltr">https://app.panir.lol/media</td></tr>
   </tbody>
 </table></div>
 
-<p>درخواست‌های ربات به پایه‌ی API زده می‌شود و مسیرها همیشه با <code>/v1</code> ادامه پیدا می‌کنند؛ مثلاً <code>https://app.panir.lol/api/v1/users/@me</code>. اگر همه‌ی آدرس‌ها را نسبت به یک ثابت بنویسی، بقیه‌ی کد هیچ‌وقت نیازی به تغییر ندارد و اگر روزی دامنه عوض شد فقط همان یک جا را عوض می‌کنی.</p>
+<p>درخواست‌های ربات به پایه‌ی API زده می‌شود و مسیرها همیشه با <code>/v1</code> ادامه پیدا می‌کنند؛ مثلاً <code>https://api.panir.lol/v1/users/@me</code>. اگر همه‌ی آدرس‌ها را نسبت به یک ثابت بنویسی، بقیه‌ی کد هیچ‌وقت نیازی به تغییر ندارد و اگر روزی دامنه عوض شد فقط همان یک جا را عوض می‌کنی.</p>
 
 <h2 id="routes"><span class="h-hash">#</span>مسیرها و نسخه‌ی API</h2>
 <p>همه‌ی مسیرهای HTTP زیر پوشه‌ی <code>/v1</code> قرار دارند و ساختارشان همیشه همین شکل است:</p>
@@ -134,7 +134,7 @@
 <h2 id="tools"><span class="h-hash">#</span>ابزارهای تست سریع</h2>
 <p>قبل از نوشتن کد، با این ابزارها می‌توانی API را دستی امتحان کنی:</p>
 <div class="code-block"><pre data-lang="bash"><code># خواندن کاربر خودِ بات (توکن را جایگزین کن)
-curl -H "Authorization: Bot &lt;token&gt;" https://app.panir.lol/api/v1/users/@me
+curl -H "Authorization: Bot &lt;token&gt;" https://api.panir.lol/v1/users/@me
 
 # تست اتصال Gateway بدون کد (wscat)
 npx wscat -c "wss://app.panir.lol/gateway/?v=1&amp;encoding=json"</code></pre></div>

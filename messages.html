@@ -67,7 +67,7 @@
 <h2 id="create-message"><span class="h-hash">#</span>ارسال پیام</h2>
 <div class="route-line"><span class="method method-POST">POST</span><span class="route-path">/v1/channels/{channel_id}/messages</span></div>
 <p>ساده‌ترین پیام فقط یک <code>content</code> دارد:</p>
-<div class="code-block"><pre data-lang="bash"><code>curl -X POST "https://app.panir.lol/api/v1/channels/&lt;channel_id&gt;/messages" \
+<div class="code-block"><pre data-lang="bash"><code>curl -X POST "https://api.panir.lol/v1/channels/&lt;channel_id&gt;/messages" \
   -H "Authorization: Bot &lt;token&gt;" \
   -H "Content-Type: application/json" \
   -d '{"content": "سلام از طرف پنیر!"}'</code></pre></div>

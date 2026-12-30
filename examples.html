@@ -74,7 +74,7 @@
 
 <h2 id="curl"><span class="h-hash">#</span>ارسال پیام با curl</h2>
 <p>سریع‌ترین تست: پیامی دستی به یک کانال بفرست تا از سلامت توکن مطمئن شوی.</p>
-<div class="code-block"><pre data-lang="bash"><code>curl -X POST "https://app.panir.lol/api/v1/channels/&lt;CHANNEL_ID&gt;/messages" \
+<div class="code-block"><pre data-lang="bash"><code>curl -X POST "https://api.panir.lol/v1/channels/&lt;CHANNEL_ID&gt;/messages" \
   -H "Authorization: Bot $PANIR_BOT_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"content": "اولین پیام ربات من روی پنیر!"}'</code></pre></div>
@@ -87,7 +87,7 @@
 import WebSocket from "ws";
 
 const TOKEN = process.env.PANIR_BOT_TOKEN;
-const API = "https://app.panir.lol/api/v1";
+const API = "https://api.panir.lol/v1";
 const GW = "wss://app.panir.lol/gateway/?v=1&amp;encoding=json";
 
 let ws = null;
@@ -195,7 +195,7 @@ import aiohttp
 import websockets
 
 TOKEN = os.environ["PANIR_BOT_TOKEN"]
-API = "https://app.panir.lol/api/v1"
+API = "https://api.panir.lol/v1"
 GW = "wss://app.panir.lol/gateway/?v=1&amp;encoding=json"
 
 state = {"seq": None, "session_id": None, "bot_user_id": None}

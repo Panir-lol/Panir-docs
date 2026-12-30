@@ -90,7 +90,7 @@
 const token = process.env.PANIR_BOT_TOKEN;
 if (!token) throw new Error("PANIR_BOT_TOKEN تنظیم نشده است");
 
-const res = await fetch("https://app.panir.lol/api/v1/users/@me", {
+const res = await fetch("https://api.panir.lol/v1/users/@me", {
   headers: { Authorization: `Bot ${token}` }
 });
 console.log(await res.json()); // اطلاعات اکانت بات</code></pre></div>
