@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://docs.panir.lol/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://docs.panir.lol/start.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://docs.panir.lol/create-bot.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://docs.panir.lol/auth.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://docs.panir.lol/messages.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://docs.panir.lol/gateway.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://docs.panir.lol/examples.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://docs.panir.lol/rate-limits.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+</urlset>
